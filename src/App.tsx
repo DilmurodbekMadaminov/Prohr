@@ -412,7 +412,7 @@ export default function App() {
                   type="text"
                   value={settings.omon_urganch_link}
                   onChange={(e) => setSettings({ ...settings, omon_urganch_link: e.target.value })}
-                  placeholder="https://forms.gle/..."
+                  placeholder="https://forms.gle/n2iFvtPsNt277u4M6"
                   className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
                 />
                 <button
@@ -441,7 +441,7 @@ export default function App() {
                   type="text"
                   value={settings.omon_gurlan_link}
                   onChange={(e) => setSettings({ ...settings, omon_gurlan_link: e.target.value })}
-                  placeholder="https://forms.gle/..."
+                  placeholder="https://forms.gle/bUk4TJ4YAjfP1YCU8"
                   className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
                 />
                 <button
@@ -470,7 +470,7 @@ export default function App() {
                   type="text"
                   value={settings.omon_shovot_link}
                   onChange={(e) => setSettings({ ...settings, omon_shovot_link: e.target.value })}
-                  placeholder="https://forms.gle/..."
+                  placeholder="https://forms.gle/GxFygpr7vd72kv3SA"
                   className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
                 />
                 <button

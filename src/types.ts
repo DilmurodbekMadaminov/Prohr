@@ -32,6 +32,9 @@ export interface BotSettings {
   hdp_link: string;
   hdp_vodiy_link?: string;
   omon_link: string;
+  omon_urganch_link?: string;
+  omon_gurlan_link?: string;
+  omon_shovot_link?: string;
   channel_username: string;
   admin_id?: string;
 }

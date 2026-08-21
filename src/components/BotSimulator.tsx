@@ -16,6 +16,9 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
       buttons: [
         { label: 'HDP LC', action: 'hdp' },
         { label: 'HDP LC Vodiy', action: 'hdp_vodiy' },
+        { label: 'Omon School Urganch', action: 'omon_urganch' },
+        { label: 'Omon School Gurlan', action: 'omon_gurlan' },
+        { label: 'Omon School Shovot', action: 'omon_shovot' },
       ],
     },
   ]);
@@ -36,7 +39,7 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
               sender: 'bot',
               text: 'Botdan foydalanish uchun kanalga obuna bo‘ling:',
               buttons: [
-                { label: "Obuna bo'lish", url: settings?.channel_username || '#' },
+                { label: "Obuna bo'lish", url: settings?.channel_username || 'https://t.me/Xorazm_ish_elon_uz' },
                 { label: 'Tekshirish', action: 'check_sub' },
               ],
             },
@@ -50,6 +53,9 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
               buttons: [
                 { label: 'HDP LC', action: 'hdp' },
                 { label: 'HDP LC Vodiy', action: 'hdp_vodiy' },
+                { label: 'Omon School Urganch', action: 'omon_urganch' },
+                { label: 'Omon School Gurlan', action: 'omon_gurlan' },
+                { label: 'Omon School Shovot', action: 'omon_shovot' },
               ],
             },
           ]);
@@ -67,7 +73,7 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
             sender: 'bot',
             text: 'HDP LC uchun ariza topshirish:',
             buttons: [
-              { label: 'Ariza topshirish ↗', url: settings?.hdp_link || '#' },
+              { label: 'Ariza topshirish ↗', url: settings?.hdp_link || 'https://forms.gle/f6ZiQtiqCAH1CLy87' },
             ],
           },
         ]);
@@ -89,19 +95,53 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
           },
         ]);
       }, 400);
-    } else if (action === 'omon') {
+    } else if (action === 'omon_urganch' || action === 'omon') {
       setMessages((prev) => [
         ...prev,
-        { sender: 'user', text: 'Omon School' },
+        { sender: 'user', text: 'Omon school Urganch filiali' },
       ]);
       setTimeout(() => {
         setMessages((prev) => [
           ...prev,
           {
             sender: 'bot',
-            text: 'Omon School uchun ariza topshirish:',
+            text: 'Omon School (Urganch filiali) uchun ariza topshirish:',
             buttons: [
-              { label: 'Ariza topshirish ↗', url: settings?.omon_link || '#' },
+              { label: 'Ariza topshirish ↗', url: settings?.omon_urganch_link || settings?.omon_link || 'https://forms.gle/n2iFvtPsNt277u4M6' },
+            ],
+          },
+        ]);
+      }, 400);
+    } else if (action === 'omon_gurlan') {
+      setMessages((prev) => [
+        ...prev,
+        { sender: 'user', text: 'Omon school Gurlan filiali' },
+      ]);
+      setTimeout(() => {
+        setMessages((prev) => [
+          ...prev,
+          {
+            sender: 'bot',
+            text: 'Omon School (Gurlan filiali) uchun ariza topshirish:',
+            buttons: [
+              { label: 'Ariza topshirish ↗', url: settings?.omon_gurlan_link || 'https://forms.gle/bUk4TJ4YAjfP1YCU8' },
+            ],
+          },
+        ]);
+      }, 400);
+    } else if (action === 'omon_shovot') {
+      setMessages((prev) => [
+        ...prev,
+        { sender: 'user', text: 'Omon school Shovot filiali' },
+      ]);
+      setTimeout(() => {
+        setMessages((prev) => [
+          ...prev,
+          {
+            sender: 'bot',
+            text: 'Omon School (Shovot filiali) uchun ariza topshirish:',
+            buttons: [
+              { label: 'Ariza topshirish ↗', url: settings?.omon_shovot_link || 'https://forms.gle/GxFygpr7vd72kv3SA' },
             ],
           },
         ]);
@@ -117,6 +157,9 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
           buttons: [
             { label: 'HDP LC', action: 'hdp' },
             { label: 'HDP LC Vodiy', action: 'hdp_vodiy' },
+            { label: 'Omon School Urganch', action: 'omon_urganch' },
+            { label: 'Omon School Gurlan', action: 'omon_gurlan' },
+            { label: 'Omon School Shovot', action: 'omon_shovot' },
           ],
         },
       ]);
@@ -145,7 +188,7 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
       </div>
 
       {/* Phone Mockup Screen */}
-      <div className="mt-4 bg-slate-950 border border-slate-800 rounded-2xl p-4 flex-1 flex flex-col justify-between min-h-[320px] max-h-[460px] overflow-hidden">
+      <div className="mt-4 bg-slate-950 border border-slate-800 rounded-2xl p-4 flex-1 flex flex-col justify-between min-h-[340px] max-h-[480px] overflow-hidden">
         {/* Messages list */}
         <div className="overflow-y-auto space-y-3 pr-1 text-xs">
           {messages.map((msg, idx) => (
@@ -194,19 +237,41 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
         </div>
 
         {/* Reply Keyboard preview */}
-        <div className="mt-3 pt-3 border-t border-slate-800 grid grid-cols-2 gap-2">
-          <button
-            onClick={() => handleUserClick('hdp')}
-            className="py-2 px-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-white font-semibold text-xs transition active:scale-95 text-center"
-          >
-            HDP LC
-          </button>
-          <button
-            onClick={() => handleUserClick('hdp_vodiy')}
-            className="py-2 px-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-white font-semibold text-xs transition active:scale-95 text-center"
-          >
-            HDP LC Vodiy
-          </button>
+        <div className="mt-3 pt-3 border-t border-slate-800 space-y-1.5">
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              onClick={() => handleUserClick('hdp')}
+              className="py-1.5 px-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-white font-medium text-[11px] transition active:scale-95 text-center truncate"
+            >
+              HDP LC
+            </button>
+            <button
+              onClick={() => handleUserClick('hdp_vodiy')}
+              className="py-1.5 px-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-white font-medium text-[11px] transition active:scale-95 text-center truncate"
+            >
+              HDP LC Vodiy
+            </button>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <button
+              onClick={() => handleUserClick('omon_urganch')}
+              className="py-1.5 px-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-white font-medium text-[10px] transition active:scale-95 text-center truncate"
+            >
+              Urganch
+            </button>
+            <button
+              onClick={() => handleUserClick('omon_gurlan')}
+              className="py-1.5 px-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-white font-medium text-[10px] transition active:scale-95 text-center truncate"
+            >
+              Gurlan
+            </button>
+            <button
+              onClick={() => handleUserClick('omon_shovot')}
+              className="py-1.5 px-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-white font-medium text-[10px] transition active:scale-95 text-center truncate"
+            >
+              Shovot
+            </button>
+          </div>
         </div>
       </div>
     </div>

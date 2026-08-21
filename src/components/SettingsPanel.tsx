@@ -12,6 +12,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
   const [hdpLink, setHdpLink] = useState('');
   const [hdpVodiyLink, setHdpVodiyLink] = useState('');
   const [omonLink, setOmonLink] = useState('');
+  const [omonUrganchLink, setOmonUrganchLink] = useState('');
+  const [omonGurlanLink, setOmonGurlanLink] = useState('');
+  const [omonShovotLink, setOmonShovotLink] = useState('');
   const [adminId, setAdminId] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -23,6 +26,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
       setHdpLink(settings.hdp_link || '');
       setHdpVodiyLink(settings.hdp_vodiy_link || '');
       setOmonLink(settings.omon_link || '');
+      setOmonUrganchLink(settings.omon_urganch_link || '');
+      setOmonGurlanLink(settings.omon_gurlan_link || '');
+      setOmonShovotLink(settings.omon_shovot_link || '');
       setAdminId(settings.admin_id || '');
     }
   }, [settings]);
@@ -39,6 +45,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
         hdp_link: hdpLink.trim(),
         hdp_vodiy_link: hdpVodiyLink.trim(),
         omon_link: omonLink.trim(),
+        omon_urganch_link: omonUrganchLink.trim(),
+        omon_gurlan_link: omonGurlanLink.trim(),
+        omon_shovot_link: omonShovotLink.trim(),
         admin_id: adminId.trim(),
       });
       setSaved(true);
@@ -83,7 +92,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
               type="text"
               value={channelUsername}
               onChange={(e) => setChannelUsername(e.target.value)}
-              placeholder="https://t.me/Xorazm_ish_bozor1 yoki @kanal_nomi"
+              placeholder="https://t.me/Xorazm_ish_elon_uz yoki @kanal_nomi"
               className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition"
               required
             />
@@ -127,14 +136,14 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
           <label className="block text-xs font-medium text-slate-300 mb-1.5">
             <span className="flex items-center gap-1.5">
               <Link className="w-3.5 h-3.5 text-emerald-400" />
-              HDP LC Ariza Silkasi (Google Form / Link)
+              HDP LC Ariza Silkasi
             </span>
           </label>
           <input
             type="url"
             value={hdpLink}
             onChange={(e) => setHdpLink(e.target.value)}
-            placeholder="https://forms.gle/..."
+            placeholder="https://forms.gle/f6ZiQtiqCAH1CLy87"
             className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition"
             required
           />
@@ -144,7 +153,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
           <label className="block text-xs font-medium text-slate-300 mb-1.5">
             <span className="flex items-center gap-1.5">
               <Link className="w-3.5 h-3.5 text-blue-400" />
-              HDP LC Vodiy Ariza Silkasi (Google Form / Link)
+              HDP LC Vodiy Ariza Silkasi
             </span>
           </label>
           <input
@@ -159,17 +168,48 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
         <div>
           <label className="block text-xs font-medium text-slate-300 mb-1.5">
             <span className="flex items-center gap-1.5">
-              <Link className="w-3.5 h-3.5 text-purple-400" />
-              Omon School Ariza Silkasi (Google Form / Link)
+              <Link className="w-3.5 h-3.5 text-emerald-400" />
+              Omon School (Urganch filiali) Ariza Silkasi
             </span>
           </label>
           <input
             type="url"
-            value={omonLink}
-            onChange={(e) => setOmonLink(e.target.value)}
-            placeholder="https://forms.gle/..."
+            value={omonUrganchLink}
+            onChange={(e) => setOmonUrganchLink(e.target.value)}
+            placeholder="https://forms.gle/n2iFvtPsNt277u4M6"
             className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition"
-            required
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <span className="flex items-center gap-1.5">
+              <Link className="w-3.5 h-3.5 text-sky-400" />
+              Omon School (Gurlan filiali) Ariza Silkasi
+            </span>
+          </label>
+          <input
+            type="url"
+            value={omonGurlanLink}
+            onChange={(e) => setOmonGurlanLink(e.target.value)}
+            placeholder="https://forms.gle/bUk4TJ4YAjfP1YCU8"
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <span className="flex items-center gap-1.5">
+              <Link className="w-3.5 h-3.5 text-purple-400" />
+              Omon School (Shovot filiali) Ariza Silkasi
+            </span>
+          </label>
+          <input
+            type="url"
+            value={omonShovotLink}
+            onChange={(e) => setOmonShovotLink(e.target.value)}
+            placeholder="https://forms.gle/GxFygpr7vd72kv3SA"
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition"
           />
         </div>
 

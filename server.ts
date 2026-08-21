@@ -129,10 +129,10 @@ async function initDb() {
   const defaults: Record<string, string> = {
     hdp_link: 'https://forms.gle/f6ZiQtiqCAH1CLy87',
     hdp_vodiy_link: 'https://forms.gle/dVVii5PdmqqvQe8Y7',
-    omon_link: 'https://docs.google.com/forms/d/e/1FAIpQLSda7OhEe_fFn1TDfmzvpjzyvoRQhHLCUMYl1ojKLPJZVYsglg/viewform?usp=publish-editor',
-    omon_urganch_link: 'https://docs.google.com/forms/d/e/1FAIpQLSda7OhEe_fFn1TDfmzvpjzyvoRQhHLCUMYl1ojKLPJZVYsglg/viewform?usp=publish-editor',
-    omon_gurlan_link: 'https://docs.google.com/forms/d/e/1FAIpQLSfO59InkqjPVYwJTqsXwFS-RuDilzNMTEzz5hMv56SXqZqFjA/viewform?usp=publish-editor',
-    omon_shovot_link: 'https://docs.google.com/forms/d/e/1FAIpQLSesCuKlxEQUzacWRFlHJWMot662B4D9dN2-ZGLKU2h-WxyR3g/viewform?usp=header',
+    omon_link: 'https://forms.gle/n2iFvtPsNt277u4M6',
+    omon_urganch_link: 'https://forms.gle/n2iFvtPsNt277u4M6',
+    omon_gurlan_link: 'https://forms.gle/bUk4TJ4YAjfP1YCU8',
+    omon_shovot_link: 'https://forms.gle/GxFygpr7vd72kv3SA',
     channel_username: CHANNEL_USERNAME
   };
 
@@ -185,12 +185,22 @@ async function initDb() {
         setDoc(docRef, { value: defVal }, { merge: true }).catch(e => handleFirestoreError(e, OperationType.WRITE, `settings/${key}`));
       }
     }
-    // Update omon_gurlan_link and channel_username specifically to the requested URLs
-    const gurlanUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfO59InkqjPVYwJTqsXwFS-RuDilzNMTEzz5hMv56SXqZqFjA/viewform?usp=publish-editor';
+    // Update branch links and channel_username specifically to the requested URLs
+    const urganchUrl = 'https://forms.gle/n2iFvtPsNt277u4M6';
+    const gurlanUrl = 'https://forms.gle/bUk4TJ4YAjfP1YCU8';
+    const shovotUrl = 'https://forms.gle/GxFygpr7vd72kv3SA';
     const channelUrl = 'https://t.me/Xorazm_ish_elon_uz';
+
+    settingsCache.set('omon_link', urganchUrl);
+    settingsCache.set('omon_urganch_link', urganchUrl);
     settingsCache.set('omon_gurlan_link', gurlanUrl);
+    settingsCache.set('omon_shovot_link', shovotUrl);
     settingsCache.set('channel_username', channelUrl);
+
+    setDoc(doc(db, 'settings', 'omon_link'), { value: urganchUrl }, { merge: true }).catch(e => handleFirestoreError(e, OperationType.WRITE, 'settings/omon_link'));
+    setDoc(doc(db, 'settings', 'omon_urganch_link'), { value: urganchUrl }, { merge: true }).catch(e => handleFirestoreError(e, OperationType.WRITE, 'settings/omon_urganch_link'));
     setDoc(doc(db, 'settings', 'omon_gurlan_link'), { value: gurlanUrl }, { merge: true }).catch(e => handleFirestoreError(e, OperationType.WRITE, 'settings/omon_gurlan_link'));
+    setDoc(doc(db, 'settings', 'omon_shovot_link'), { value: shovotUrl }, { merge: true }).catch(e => handleFirestoreError(e, OperationType.WRITE, 'settings/omon_shovot_link'));
     setDoc(doc(db, 'settings', 'channel_username'), { value: channelUrl }, { merge: true }).catch(e => handleFirestoreError(e, OperationType.WRITE, 'settings/channel_username'));
   } catch (err: any) {
     console.error("initDb notice:", err.message);
@@ -750,7 +760,7 @@ if (bot) {
 
       trackBranchClick(ctx.from.id, 'omon_urganch');
       
-      const omonLink = getSettingSync('omon_urganch_link') || getSettingSync('omon_link') || 'https://docs.google.com/forms/d/e/1FAIpQLSda7OhEe_fFn1TDfmzvpjzyvoRQhHLCUMYl1ojKLPJZVYsglg/viewform?usp=publish-editor';
+      const omonLink = getSettingSync('omon_urganch_link') || getSettingSync('omon_link') || 'https://forms.gle/n2iFvtPsNt277u4M6';
       const safeUrl = formatButtonUrl(omonLink);
 
       return await ctx.reply("Omon School (Urganch filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
@@ -759,7 +769,7 @@ if (bot) {
     } catch (err: any) {
       console.error("Urganch hears error:", err);
       return ctx.reply("Omon School (Urganch filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
-        [Markup.button.url("Ariza topshirish", "https://docs.google.com/forms/d/e/1FAIpQLSda7OhEe_fFn1TDfmzvpjzyvoRQhHLCUMYl1ojKLPJZVYsglg/viewform?usp=publish-editor")],
+        [Markup.button.url("Ariza topshirish", "https://forms.gle/n2iFvtPsNt277u4M6")],
       ])).catch(() => {});
     }
   });
@@ -773,7 +783,7 @@ if (bot) {
 
       trackBranchClick(ctx.from.id, 'omon_gurlan');
       
-      const omonLink = getSettingSync('omon_gurlan_link') || getSettingSync('omon_link') || 'https://docs.google.com/forms/d/e/1FAIpQLSfO59InkqjPVYwJTqsXwFS-RuDilzNMTEzz5hMv56SXqZqFjA/viewform?usp=publish-editor';
+      const omonLink = getSettingSync('omon_gurlan_link') || getSettingSync('omon_link') || 'https://forms.gle/bUk4TJ4YAjfP1YCU8';
       const safeUrl = formatButtonUrl(omonLink);
 
       return await ctx.reply("Omon School (Gurlan filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
@@ -782,7 +792,7 @@ if (bot) {
     } catch (err: any) {
       console.error("Gurlan hears error:", err);
       return ctx.reply("Omon School (Gurlan filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
-        [Markup.button.url("Ariza topshirish", "https://docs.google.com/forms/d/e/1FAIpQLSfO59InkqjPVYwJTqsXwFS-RuDilzNMTEzz5hMv56SXqZqFjA/viewform?usp=publish-editor")],
+        [Markup.button.url("Ariza topshirish", "https://forms.gle/bUk4TJ4YAjfP1YCU8")],
       ])).catch(() => {});
     }
   });
@@ -796,7 +806,7 @@ if (bot) {
 
       trackBranchClick(ctx.from.id, 'omon_shovot');
       
-      const omonLink = getSettingSync('omon_shovot_link') || getSettingSync('omon_link') || 'https://docs.google.com/forms/d/e/1FAIpQLSesCuKlxEQUzacWRFlHJWMot662B4D9dN2-ZGLKU2h-WxyR3g/viewform?usp=header';
+      const omonLink = getSettingSync('omon_shovot_link') || getSettingSync('omon_link') || 'https://forms.gle/GxFygpr7vd72kv3SA';
       const safeUrl = formatButtonUrl(omonLink);
 
       return await ctx.reply("Omon School (Shovot filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
@@ -805,7 +815,7 @@ if (bot) {
     } catch (err: any) {
       console.error("Shovot hears error:", err);
       return ctx.reply("Omon School (Shovot filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
-        [Markup.button.url("Ariza topshirish", "https://docs.google.com/forms/d/e/1FAIpQLSesCuKlxEQUzacWRFlHJWMot662B4D9dN2-ZGLKU2h-WxyR3g/viewform?usp=header")],
+        [Markup.button.url("Ariza topshirish", "https://forms.gle/GxFygpr7vd72kv3SA")],
       ])).catch(() => {});
     }
   });
@@ -820,7 +830,7 @@ if (bot) {
 
       trackBranchClick(ctx.from.id, 'omon_urganch');
       
-      const omonLink = getSettingSync('omon_urganch_link') || getSettingSync('omon_link') || 'https://docs.google.com/forms/d/e/1FAIpQLSda7OhEe_fFn1TDfmzvpjzyvoRQhHLCUMYl1ojKLPJZVYsglg/viewform?usp=publish-editor';
+      const omonLink = getSettingSync('omon_urganch_link') || getSettingSync('omon_link') || 'https://forms.gle/n2iFvtPsNt277u4M6';
       const safeUrl = formatButtonUrl(omonLink);
 
       return await ctx.reply("Omon School (Urganch filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
@@ -828,7 +838,7 @@ if (bot) {
       ]));
     } catch (err: any) {
       return ctx.reply("Omon School (Urganch filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
-        [Markup.button.url("Ariza topshirish", "https://docs.google.com/forms/d/e/1FAIpQLSda7OhEe_fFn1TDfmzvpjzyvoRQhHLCUMYl1ojKLPJZVYsglg/viewform?usp=publish-editor")],
+        [Markup.button.url("Ariza topshirish", "https://forms.gle/n2iFvtPsNt277u4M6")],
       ])).catch(() => {});
     }
   });
@@ -843,7 +853,7 @@ if (bot) {
 
       trackBranchClick(ctx.from.id, 'omon_gurlan');
       
-      const omonLink = getSettingSync('omon_gurlan_link') || getSettingSync('omon_link') || 'https://docs.google.com/forms/d/e/1FAIpQLSfO59InkqjPVYwJTqsXwFS-RuDilzNMTEzz5hMv56SXqZqFjA/viewform?usp=publish-editor';
+      const omonLink = getSettingSync('omon_gurlan_link') || getSettingSync('omon_link') || 'https://forms.gle/bUk4TJ4YAjfP1YCU8';
       const safeUrl = formatButtonUrl(omonLink);
 
       return await ctx.reply("Omon School (Gurlan filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
@@ -851,7 +861,7 @@ if (bot) {
       ]));
     } catch (err: any) {
       return ctx.reply("Omon School (Gurlan filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
-        [Markup.button.url("Ariza topshirish", "https://docs.google.com/forms/d/e/1FAIpQLSfO59InkqjPVYwJTqsXwFS-RuDilzNMTEzz5hMv56SXqZqFjA/viewform?usp=publish-editor")],
+        [Markup.button.url("Ariza topshirish", "https://forms.gle/bUk4TJ4YAjfP1YCU8")],
       ])).catch(() => {});
     }
   });
@@ -866,7 +876,7 @@ if (bot) {
 
       trackBranchClick(ctx.from.id, 'omon_shovot');
       
-      const omonLink = getSettingSync('omon_shovot_link') || getSettingSync('omon_link') || 'https://docs.google.com/forms/d/e/1FAIpQLSesCuKlxEQUzacWRFlHJWMot662B4D9dN2-ZGLKU2h-WxyR3g/viewform?usp=header';
+      const omonLink = getSettingSync('omon_shovot_link') || getSettingSync('omon_link') || 'https://forms.gle/GxFygpr7vd72kv3SA';
       const safeUrl = formatButtonUrl(omonLink);
 
       return await ctx.reply("Omon School (Shovot filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
@@ -874,7 +884,7 @@ if (bot) {
       ]));
     } catch (err: any) {
       return ctx.reply("Omon School (Shovot filiali) uchun ariza topshirish:", Markup.inlineKeyboard([
-        [Markup.button.url("Ariza topshirish", "https://docs.google.com/forms/d/e/1FAIpQLSesCuKlxEQUzacWRFlHJWMot662B4D9dN2-ZGLKU2h-WxyR3g/viewform?usp=header")],
+        [Markup.button.url("Ariza topshirish", "https://forms.gle/GxFygpr7vd72kv3SA")],
       ])).catch(() => {});
     }
   });

@@ -531,7 +531,7 @@ function mainMenuKeyboard() {
   return {
     reply_markup: {
       keyboard: [
-        [{ text: "HDP LC" }, { text: "HDP LC Vodiy" }],
+        [{ text: "HDP LC" }, { text: "Shogirdlik dasturi" }],
         [{ text: "Omon school Urganch filiali" }, { text: "Omon school Gurlan filiali" }],
         [{ text: "Omon school Shovot filiali" }]
       ],
@@ -645,7 +645,7 @@ if (bot) {
           await ctx.reply("✅ HDP LC silkasi o'zgartirildi!");
         } else if (state === "awaiting_hdp_vodiy") {
           await setSetting('hdp_vodiy_link', text.trim());
-          await ctx.reply("✅ HDP LC Vodiy silkasi o'zgartirildi!");
+          await ctx.reply("✅ Shogirdlik dasturi silkasi o'zgartirildi!");
         } else if (state === "awaiting_omon_urganch") {
           await setSetting('omon_urganch_link', text.trim());
           await ctx.reply("✅ Omon School Urganch filiali silkasi o'zgartirildi!");
@@ -705,7 +705,7 @@ if (bot) {
     return ctx.reply("✅ Obuna tasdiqlandi! Ish joyini tanlang:", mainMenuKeyboard());
   });
 
-  bot.hears([/^hdp lc vodiy$/i, /^hdp vodiy$/i, "HDP LC Vodiy", "HDP LC vodiy", "HDP Vodiy", "HDP vodiy", "HDP Vodiy filiali", "HDP Vodiy filial"], async (ctx) => {
+  bot.hears([/^shogirdlik dasturi$/i, /^shogirdlik$/i, /^hdp lc vodiy$/i, /^hdp vodiy$/i, "Shogirdlik dasturi", "shogirdlik dasturi", "HDP LC Vodiy", "HDP Vodiy"], async (ctx) => {
     try {
       const subscribed = await checkSubscription(ctx);
       if (!subscribed) {
@@ -717,12 +717,12 @@ if (bot) {
       const vodiyLink = getSettingSync('hdp_vodiy_link') || 'https://forms.gle/dVVii5PdmqqvQe8Y7';
       const safeUrl = formatButtonUrl(vodiyLink);
 
-      return await ctx.reply("HDP LC Vodiy filiali uchun ariza topshirish:", Markup.inlineKeyboard([
+      return await ctx.reply("Shogirdlik dasturi uchun ariza topshirish:", Markup.inlineKeyboard([
         [Markup.button.url("Ariza topshirish", safeUrl)],
       ]));
     } catch (err: any) {
-      console.error("HDP Vodiy hears error:", err);
-      return ctx.reply("HDP LC Vodiy filiali uchun ariza topshirish:", Markup.inlineKeyboard([
+      console.error("Shogirdlik dasturi hears error:", err);
+      return ctx.reply("Shogirdlik dasturi uchun ariza topshirish:", Markup.inlineKeyboard([
         [Markup.button.url("Ariza topshirish", "https://forms.gle/dVVii5PdmqqvQe8Y7")],
       ])).catch(() => {});
     }
@@ -923,12 +923,12 @@ if (bot) {
     const omonShovotLink = getSettingSync('omon_shovot_link') || omonLink;
     const channel = getSettingSync('channel_username', CHANNEL_USERNAME);
 
-    const text = `📊 Statistika:\n\n👥 Foydalanuvchilar: ${usersCount}\n\n🔹 HDP LC: ${totalHdp}\n🔹 HDP LC Vodiy: ${totalHdpVodiy}\n🔹 Urganch filiali: ${totalOmonUrganch}\n🔹 Gurlan filiali: ${totalOmonGurlan}\n🔹 Shovot filiali: ${totalOmonShovot}\n\n⚙️ <b>Joriy sozlamalar:</b>\nKanal: ${channel}\nHDP LC Link: ${hdpLink}\nHDP LC Vodiy Link: ${hdpVodiyLink}\nUrganch Link: ${omonUrganchLink}\nGurlan Link: ${omonGurlanLink}\nShovot Link: ${omonShovotLink}`;
+    const text = `📊 Statistika:\n\n👥 Foydalanuvchilar: ${usersCount}\n\n🔹 HDP LC: ${totalHdp}\n🔹 Shogirdlik dasturi: ${totalHdpVodiy}\n🔹 Urganch filiali: ${totalOmonUrganch}\n🔹 Gurlan filiali: ${totalOmonGurlan}\n🔹 Shovot filiali: ${totalOmonShovot}\n\n⚙️ <b>Joriy sozlamalar:</b>\nKanal: ${channel}\nHDP LC Link: ${hdpLink}\nShogirdlik dasturi Link: ${hdpVodiyLink}\nUrganch Link: ${omonUrganchLink}\nGurlan Link: ${omonGurlanLink}\nShovot Link: ${omonShovotLink}`;
 
     const keyboard = Markup.inlineKeyboard([
       [Markup.button.callback("✏️ Kanalni o'zgartirish", "edit_channel")],
       [Markup.button.callback("✏️ HDP LC silkani o'zgartirish", "edit_hdp")],
-      [Markup.button.callback("✏️ HDP LC Vodiy silkani o'zgartirish", "edit_hdp_vodiy")],
+      [Markup.button.callback("✏️ Shogirdlik dasturi silkani o'zgartirish", "edit_hdp_vodiy")],
       [Markup.button.callback("✏️ Urganch silkani o'zgartirish", "edit_omon_urganch")],
       [Markup.button.callback("✏️ Gurlan silkani o'zgartirish", "edit_omon_gurlan")],
       [Markup.button.callback("✏️ Shovot silkani o'zgartirish", "edit_omon_shovot")],
@@ -974,7 +974,7 @@ if (bot) {
       `👥 <b>Jami foydalanuvchilar:</b> ${usersCount} ta\n` +
       `👆 <b>Jami tugmalar bosilishi:</b> ${totalAllClicks} ta\n\n` +
       `🔹 <b>HDP LC:</b> ${totalHdp} ta ariza bosildi\n` +
-      `🔹 <b>HDP LC Vodiy:</b> ${totalHdpVodiy} ta ariza bosildi\n` +
+      `🔹 <b>Shogirdlik dasturi:</b> ${totalHdpVodiy} ta ariza bosildi\n` +
       `🔹 <b>Omon School (Urganch filiali):</b> ${totalOmonUrganch} ta ariza bosildi\n` +
       `🔹 <b>Omon School (Gurlan filiali):</b> ${totalOmonGurlan} ta ariza bosildi\n` +
       `🔹 <b>Omon School (Shovot filiali):</b> ${totalOmonShovot} ta ariza bosildi`;
@@ -1013,7 +1013,7 @@ if (bot) {
       return ctx.answerCbQuery("⚠️ Ruxsat berilmagan!", { show_alert: true }).catch(() => {});
     }
     adminState.set(ctx.from.id, "awaiting_hdp_vodiy");
-    ctx.reply("Yangi HDP LC Vodiy silkasini yuboring (https://...):");
+    ctx.reply("Yangi Shogirdlik dasturi silkasini yuboring (https://...):");
     ctx.answerCbQuery().catch(() => {});
   });
 

@@ -153,7 +153,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({ settings, onSave }
           <label className="block text-xs font-medium text-slate-300 mb-1.5">
             <span className="flex items-center gap-1.5">
               <Link className="w-3.5 h-3.5 text-blue-400" />
-              HDP LC Vodiy Ariza Silkasi
+              Shogirdlik dasturi Ariza Silkasi
             </span>
           </label>
           <input

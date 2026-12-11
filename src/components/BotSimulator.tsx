@@ -15,7 +15,7 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
       text: 'Bot faollashtirildi. Ish joyini tanlang:',
       buttons: [
         { label: 'HDP LC', action: 'hdp' },
-        { label: 'HDP LC Vodiy', action: 'hdp_vodiy' },
+        { label: 'Shogirdlik dasturi', action: 'hdp_vodiy' },
         { label: 'Omon School Urganch', action: 'omon_urganch' },
         { label: 'Omon School Gurlan', action: 'omon_gurlan' },
         { label: 'Omon School Shovot', action: 'omon_shovot' },
@@ -52,7 +52,7 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
               text: 'Ish joyini tanlang:',
               buttons: [
                 { label: 'HDP LC', action: 'hdp' },
-                { label: 'HDP LC Vodiy', action: 'hdp_vodiy' },
+                { label: 'Shogirdlik dasturi', action: 'hdp_vodiy' },
                 { label: 'Omon School Urganch', action: 'omon_urganch' },
                 { label: 'Omon School Gurlan', action: 'omon_gurlan' },
                 { label: 'Omon School Shovot', action: 'omon_shovot' },
@@ -81,14 +81,14 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
     } else if (action === 'hdp_vodiy') {
       setMessages((prev) => [
         ...prev,
-        { sender: 'user', text: 'HDP LC Vodiy' },
+        { sender: 'user', text: 'Shogirdlik dasturi' },
       ]);
       setTimeout(() => {
         setMessages((prev) => [
           ...prev,
           {
             sender: 'bot',
-            text: 'HDP LC Vodiy filiali uchun ariza topshirish:',
+            text: 'Shogirdlik dasturi uchun ariza topshirish:',
             buttons: [
               { label: 'Ariza topshirish ↗', url: settings?.hdp_vodiy_link || 'https://forms.gle/dVVii5PdmqqvQe8Y7' },
             ],
@@ -156,7 +156,7 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
           text: '✅ Obuna tasdiqlandi!\n\nIsh joyini tanlang:',
           buttons: [
             { label: 'HDP LC', action: 'hdp' },
-            { label: 'HDP LC Vodiy', action: 'hdp_vodiy' },
+            { label: 'Shogirdlik dasturi', action: 'hdp_vodiy' },
             { label: 'Omon School Urganch', action: 'omon_urganch' },
             { label: 'Omon School Gurlan', action: 'omon_gurlan' },
             { label: 'Omon School Shovot', action: 'omon_shovot' },
@@ -249,7 +249,7 @@ export const BotSimulator: React.FC<BotSimulatorProps> = ({ settings }) => {
               onClick={() => handleUserClick('hdp_vodiy')}
               className="py-1.5 px-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-white font-medium text-[11px] transition active:scale-95 text-center truncate"
             >
-              HDP LC Vodiy
+              Shogirdlik dasturi
             </button>
           </div>
           <div className="grid grid-cols-3 gap-1.5">

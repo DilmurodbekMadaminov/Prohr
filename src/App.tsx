@@ -239,10 +239,10 @@ export default function App() {
               <p className="text-xs text-indigo-600/70">Arizalar bosilishi</p>
             </div>
 
-            {/* HDP LC Vodiy */}
+            {/* Shogirdlik dasturi */}
             <div className="bg-white p-5 rounded-2xl border border-blue-100 bg-linear-to-b from-blue-50/30 to-white space-y-2">
               <div className="flex items-center justify-between text-blue-600">
-                <span className="text-xs font-semibold uppercase tracking-wider">HDP LC Vodiy</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">Shogirdlik dasturi</span>
                 <Building2 className="w-4 h-4" />
               </div>
               <p className="text-3xl font-extrabold text-blue-900">{stats?.totalHdpVodiy ?? 0}</p>
@@ -368,10 +368,10 @@ export default function App() {
               </div>
             </div>
 
-            {/* HDP LC Vodiy Link */}
+            {/* Shogirdlik dasturi Link */}
             <div className="p-4 rounded-xl border border-slate-200 space-y-2">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-blue-700 uppercase tracking-wider">HDP LC Vodiy Ariza Silkasini Sozlash</label>
+                <label className="block text-xs font-bold text-blue-700 uppercase tracking-wider">Shogirdlik dasturi Ariza Silkasini Sozlash</label>
                 {settings.hdp_vodiy_link && (
                   <a href={settings.hdp_vodiy_link} target="_blank" rel="noreferrer" className="text-xs text-blue-600 flex items-center gap-1 hover:underline">
                     Tekshirib ko'rish <ExternalLink className="w-3 h-3" />
